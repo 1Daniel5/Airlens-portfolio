@@ -1,17 +1,16 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Instagram, Twitter, Linkedin, Mail, type LucideIcon } from 'lucide-react';
+import { Github, Linkedin, type LucideIcon } from 'lucide-react';
 import { footerConfig } from '../config';
 import CrownLogo from '../components/CrownLogo';
+import UpworkIcon from '../components/UpworkIcon.svg';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const iconMap: Record<string, LucideIcon> = {
-  Instagram,
-  Twitter,
+  Github,
   Linkedin,
-  Mail,
 };
 
 export function Footer() {
@@ -144,15 +143,26 @@ export function Footer() {
               {footerConfig.socialLinks.length > 0 && (
                 <div className="flex items-center gap-4">
                   {footerConfig.socialLinks.map((social) => {
-                    const Icon = iconMap[social.iconName] || Mail;
+                    const Icon = iconMap[social.iconName];
                     return (
                       <a
                         key={social.label}
                         href={social.href}
                         aria-label={social.label}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="w-10 h-10 rounded-full bg-offwhite flex items-center justify-center text-softblack/70 hover:bg-forest-dark hover:text-white transition-all duration-300"
                       >
-                        <Icon className="w-5 h-5" strokeWidth={1.5} />
+                        {social.iconName === 'Upwork' ? (
+                          <img
+                            src={UpworkIcon}
+                            alt=""
+                            aria-hidden="true"
+                            className="w-5 h-5"
+                          />
+                        ) : Icon ? (
+                          <Icon className="w-5 h-5" strokeWidth={1.5} />
+                        ) : null}
                       </a>
                     );
                   })}

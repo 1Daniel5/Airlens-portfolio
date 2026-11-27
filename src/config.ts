@@ -363,10 +363,9 @@ export const footerConfig: FooterConfig = {
   ],
   socialLabel: "Follow Along",
   socialLinks: [
-    { iconName: "Instagram", href: "https://instagram.com", label: "Instagram" },
-    { iconName: "Twitter", href: "https://twitter.com", label: "Twitter" },
+    { iconName: "Github", href: "https://github.com/1Daniel5", label: "GitHub" },
     { iconName: "Linkedin", href: "https://www.linkedin.com/in/daniel-agono-05851a439", label: "LinkedIn" },
-    { iconName: "Mail", href: "mailto:agonod20@gmail.com", label: "Email" },
+    { iconName: "Upwork", href: "https://www.upwork.com/freelancers/~0120b22cb036cd839c?mp_source=share", label: "Upwork" },
   ],
   tagline: "Capturing Light\nCreating Stories",
   copyright: "© 2024 AirLens Photography. All rights reserved.",
